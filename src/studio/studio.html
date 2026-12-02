@@ -58,8 +58,13 @@
       </div>
       <div class="modal-body">
         <div class="drive-search-row">
-          <input id="driveSearchInput" type="search" placeholder="Filter PDFs or Google Docs in your Drive..." />
-          <button id="driveRefreshBtn" class="btn btn-primary">Connect / Refresh</button>
+          <button id="openGooglePickerBtn" class="btn btn-primary" style="flex:1;">
+            Open Google Drive Picker
+          </button>
+        </div>
+        <div class="drive-search-row">
+          <input id="driveSearchInput" type="search" placeholder="Filter previously opened Drive files..." />
+          <button id="driveRefreshBtn" class="btn btn-secondary">Recent Files</button>
         </div>
         <div id="driveStatus" class="muted"></div>
         <div id="driveFilesList" class="drive-files-list"></div>

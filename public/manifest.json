@@ -48,7 +48,6 @@
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
   },
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAl7sN7+p3aHP3GGEegj+7jMfzRYN3dPNO9ZR1tj8GxoMftDsFlT1W8OAZnZZGh7C7RVy5QSsZE4sxBo3oMt2/h6nw24zT2z5QloGDt/zj0u4RVtenPFJb6RChdUsJSbjyQ0tXnv2ocrmtUxey1Fk1y8PNxOr4Pvvykl9d8/d9lW88+hNz95779YE44xaLVq6gDIQfTOk/x4jqUcUYzZ+2XEpy9Odf3rnGm0nNCVhcvjC4bOLm5KsvbyLSqjhhRkhOsmCQczDxRB60greXCFvcgq7v2PsBzWhsJUeZnWBAZ9h6VWDvtyTOYnahU6OQFrj7IcfGxW6h+0qbads1BRVj2wIDAQAB",
   "oauth2": {
     "client_id": "229446689342-9r9t17lm5s7mfuj5jc6gf5cek3durp96.apps.googleusercontent.com",
     "scopes": [

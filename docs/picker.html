@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select File from Google Drive — PDF Private Studio</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./theme.js"></script>
+  <script src="https://apis.google.com/js/api.js" async defer></script>
+</head>
+<body>
+  <main class="container" style="max-width:560px;padding-top:48px;">
+    <section class="doc-card" style="text-align:center;">
+      <img src="./logo.svg" alt="PDF Private Studio" style="width:56px;height:56px;margin-bottom:12px;" />
+      <h1 style="font-size:22px;margin-bottom:8px;">Google Drive Picker</h1>
+      <p id="pickerStatus" style="color:var(--muted);">Loading Google Picker...</p>
+      <button id="retryPickerBtn" class="theme-btn" type="button" style="display:none;margin:14px auto 0;">
+        Open Picker
+      </button>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var statusEl = document.getElementById('pickerStatus');
+      var retryBtn = document.getElementById('retryPickerBtn');
+
+      var hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      var token = hashParams.get('token');
+      var targetOrigin = hashParams.get('origin');
+      var appId = hashParams.get('appId') || '';
+
+      // Clear token from address bar immediately
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+
+      if (!token || !targetOrigin) {
+        statusEl.textContent = 'Missing authorization token. Please open this page from PDF Private Studio.';
+        return;
+      }
+
+      function sendResult(payload) {
+        if (window.opener && !window.opener.closed) {
+          window.opener.postMessage(payload, targetOrigin);
+        }
+      }
+
+      function openPicker() {
+        if (!window.gapi) {
+          statusEl.textContent = 'Waiting for Google Picker API...';
+          setTimeout(openPicker, 150);
+          return;
+        }
+
+        window.gapi.load('picker', {
+          callback: function () {
+            statusEl.textContent = 'Select a PDF or Google Doc in the Picker window...';
+            var docsView = new google.picker.DocsView(google.picker.ViewId.DOCS)
+              .setIncludeFolders(true)
+              .setMimeTypes([
+                'application/pdf',
+                'application/vnd.google-apps.document',
+                'application/msword',
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+              ].join(','));
+
+            var builder = new google.picker.PickerBuilder()
+              .addView(docsView)
+              .setOAuthToken(token)
+              .setOrigin(window.location.origin)
+              .setTitle('Select PDF or Google Doc')
+              .setCallback(function (data) {
+                if (data.action === google.picker.Action.PICKED && data.docs && data.docs.length > 0) {
+                  var doc = data.docs[0];
+                  sendResult({
+                    type: 'PDF_STUDIO_PICKER_RESULT',
+                    file: {
+                      id: doc.id,
+                      name: doc.name,
+                      mimeType: doc.mimeType
+                    }
+                  });
+                  window.close();
+                } else if (data.action === google.picker.Action.CANCEL) {
+                  sendResult({ type: 'PDF_STUDIO_PICKER_CANCEL' });
+                  window.close();
+                }
+              });
+
+            if (appId) {
+              builder.setAppId(appId);
+            }
+
+            var picker = builder.build();
+            picker.setVisible(true);
+            retryBtn.style.display = 'inline-flex';
+          }
+        });
+      }
+
+      retryBtn.addEventListener('click', openPicker);
+      openPicker();
+    })();
+  </script>
+</body>
+</html>

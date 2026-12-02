@@ -173,6 +173,18 @@ export async function loadFromUrl(
   };
 }
 
+export function getDriveAppId(): string {
+  if (typeof chrome === 'undefined' || !chrome.runtime?.getManifest) return '';
+  const manifest = chrome.runtime.getManifest() as chrome.runtime.ManifestV3 & {
+    oauth2?: { client_id?: string };
+  };
+  const clientId = manifest.oauth2?.client_id ?? '';
+  const match = clientId.match(/^(\d+)-/);
+  return match ? match[1] : '';
+}
+
+export const PICKER_BRIDGE_URL = 'https://sajacy.github.io/pdf-private-studio/picker.html';
+
 export async function requestDriveToken(): Promise<string> {
   if (typeof chrome === 'undefined' || !chrome.permissions?.request) {
     throw new Error('Google Drive OAuth is only available inside the Chrome Extension environment.');

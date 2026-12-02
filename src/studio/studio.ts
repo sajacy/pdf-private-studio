@@ -2,7 +2,9 @@ import { studioState, type StudioMode } from './state';
 import { initThemeToggle } from '../shared/theme';
 import {
   HostPermissionError,
+  PICKER_BRIDGE_URL,
   downloadDrivePdf,
+  getDriveAppId,
   hasAllWebsitesPermission,
   listDrivePdfs,
   loadFromFile,
@@ -157,7 +159,58 @@ function openUrlModal(title: string, onSelect: (pdf: LoadedPdf) => void): void {
 function openDriveModal(onSelect: (pdf: LoadedPdf) => void): void {
   driveCallback = onSelect;
   driveModal.classList.remove('hidden');
-  driveStatus.textContent = 'Click "Connect / Refresh" to list PDFs & Docs from your Google Drive.';
+  driveStatus.textContent = 'Use Google Drive Picker to select a PDF or Google Doc, or browse recent files.';
+}
+
+async function launchGooglePicker(): Promise<void> {
+  driveStatus.textContent = 'Connecting to Google Drive...';
+  try {
+    if (!cachedDriveToken) {
+      cachedDriveToken = await requestDriveToken();
+    }
+    const appId = getDriveAppId();
+    const pickerUrl = `${PICKER_BRIDGE_URL}#token=${encodeURIComponent(cachedDriveToken)}&origin=${encodeURIComponent(window.location.origin)}&appId=${encodeURIComponent(appId)}`;
+    const popup = window.open(
+      pickerUrl,
+      'pdf-private-studio-picker',
+      'width=920,height=640,menubar=no,toolbar=no,location=no,status=no'
+    );
+    if (!popup) {
+      throw new Error('Popup was blocked. Please allow popups for this extension.');
+    }
+    driveStatus.textContent = 'Select a file in the Google Drive Picker window...';
+
+    const onMessage = async (event: MessageEvent) => {
+      if (event.origin !== 'https://sajacy.github.io') return;
+      if (event.data?.type === 'PDF_STUDIO_PICKER_CANCEL') {
+        window.removeEventListener('message', onMessage);
+        driveStatus.textContent = 'Picker cancelled.';
+        return;
+      }
+      if (event.data?.type === 'PDF_STUDIO_PICKER_RESULT' && event.data.file) {
+        window.removeEventListener('message', onMessage);
+        const { id, name, mimeType } = event.data.file as {
+          id: string;
+          name: string;
+          mimeType?: string;
+        };
+        try {
+          driveStatus.textContent = `Downloading ${name}...`;
+          const pdf = await downloadDrivePdf(id, name, cachedDriveToken!, mimeType);
+          driveModal.classList.add('hidden');
+          driveCallback?.(pdf);
+        } catch (err) {
+          driveStatus.textContent = (err as Error).message;
+          showToast((err as Error).message, true);
+        }
+      }
+    };
+
+    window.addEventListener('message', onMessage);
+  } catch (err) {
+    driveStatus.textContent = (err as Error).message;
+    showToast((err as Error).message, true);
+  }
 }
 
 function driveTypeLabel(mimeType?: string): string {
@@ -259,6 +312,10 @@ function setupEventListeners(): void {
 
   document.getElementById('closeDriveModal')!.addEventListener('click', () => {
     driveModal.classList.add('hidden');
+  });
+
+  document.getElementById('openGooglePickerBtn')!.addEventListener('click', () => {
+    void launchGooglePicker();
   });
 
   document.getElementById('driveRefreshBtn')!.addEventListener('click', () => {
