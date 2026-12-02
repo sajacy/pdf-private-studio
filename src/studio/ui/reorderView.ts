@@ -1,6 +1,6 @@
 import { studioState, triggerDownload } from '../state';
 import { loadPdfProxy, renderPageToCanvas } from '../pdf/engine';
-import { buildPdfFromPageSpecs, type PageSpec } from '../pdf/organizer';
+import { buildPdfFromPageSpecs, reorderSpecs, type PageSpec } from '../pdf/organizer';
 
 export async function renderReorderView(
   container: HTMLElement,
@@ -66,15 +66,28 @@ export async function renderReorderView(
       card.addEventListener('dragend', () => {
         dragFromIndex = null;
         card.classList.remove('dragging');
+        grid.querySelectorAll('.drop-before, .drop-after').forEach((el) => {
+          el.classList.remove('drop-before', 'drop-after');
+        });
       });
       card.addEventListener('dragover', (e) => {
         e.preventDefault();
+        if (dragFromIndex === null || dragFromIndex === idx) return;
+        const rect = card.getBoundingClientRect();
+        const insertBefore = e.clientX < rect.left + rect.width / 2;
+        card.classList.toggle('drop-before', insertBefore);
+        card.classList.toggle('drop-after', !insertBefore);
+      });
+      card.addEventListener('dragleave', () => {
+        card.classList.remove('drop-before', 'drop-after');
       });
       card.addEventListener('drop', (e) => {
         e.preventDefault();
+        card.classList.remove('drop-before', 'drop-after');
         if (dragFromIndex === null || dragFromIndex === idx) return;
-        const [moved] = specs.splice(dragFromIndex, 1);
-        specs.splice(idx, 0, moved);
+        const rect = card.getBoundingClientRect();
+        const insertBefore = e.clientX < rect.left + rect.width / 2;
+        specs = reorderSpecs(specs, dragFromIndex, idx, insertBefore);
         renderGrid();
       });
 

@@ -6,6 +6,26 @@ export interface PageSpec {
   rotationDelta: number; // 0, 90, 180, 270
 }
 
+export function reorderSpecs<T>(
+  items: T[],
+  fromIndex: number,
+  targetIndex: number,
+  insertBefore: boolean
+): T[] {
+  if (fromIndex < 0 || fromIndex >= items.length || targetIndex < 0 || targetIndex >= items.length) {
+    return items.slice();
+  }
+  const rawSlot = insertBefore ? targetIndex : targetIndex + 1;
+  const destIndex = fromIndex < rawSlot ? rawSlot - 1 : rawSlot;
+  if (destIndex === fromIndex) {
+    return items.slice();
+  }
+  const next = items.slice();
+  const [moved] = next.splice(fromIndex, 1);
+  next.splice(destIndex, 0, moved);
+  return next;
+}
+
 export async function buildPdfFromPageSpecs(
   sources: Uint8Array[],
   specs: PageSpec[]

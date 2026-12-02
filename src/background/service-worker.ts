@@ -9,28 +9,28 @@ chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: MENU_LINK_NEW,
-      title: 'Start new PDF Studio tab',
+      title: 'Start new PDF Private Studio tab',
       contexts: ['link'],
       targetUrlPatterns: PDF_URL_PATTERNS
     });
 
     chrome.contextMenus.create({
       id: MENU_LINK_CURRENT,
-      title: 'Add to current PDF Studio tab',
+      title: 'Add to current PDF Private Studio tab',
       contexts: ['link'],
       targetUrlPatterns: PDF_URL_PATTERNS
     });
 
     chrome.contextMenus.create({
       id: MENU_PAGE_NEW,
-      title: 'Start new PDF Studio tab',
+      title: 'Start new PDF Private Studio tab',
       contexts: ['page'],
       documentUrlPatterns: [...PDF_URL_PATTERNS, 'file:///*.pdf']
     });
 
     chrome.contextMenus.create({
       id: MENU_PAGE_CURRENT,
-      title: 'Add to current PDF Studio tab',
+      title: 'Add to current PDF Private Studio tab',
       contexts: ['page'],
       documentUrlPatterns: [...PDF_URL_PATTERNS, 'file:///*.pdf']
     });

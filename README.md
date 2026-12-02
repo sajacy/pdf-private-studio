@@ -1,4 +1,4 @@
-# PDF Studio (Chrome Extension — Manifest V3)
+# PDF Private Studio (Chrome Extension — Manifest V3)
 
 A 100% local-first Chrome extension for opening and working with PDFs from **Google Drive**, **`.pdf` links**, **existing `.pdf` tabs**, or **uploaded files**.
 

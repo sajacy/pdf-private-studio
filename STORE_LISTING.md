@@ -1,19 +1,19 @@
 # Chrome Web Store Listing & Badge Readiness
 
-This document aligns PDF Studio with:
+This document aligns PDF Private Studio with:
 - [Chrome Web Store Best Practices](https://developer.chrome.com/docs/webstore/best-practices)
 - [Chrome Web Store Discovery & Badges](https://developer.chrome.com/docs/webstore/discovery/#badges)
 
 ## Store Listing Copy
 
-**Name:** PDF Studio — Compare, Fill, Export & Reorder  
+**Name:** PDF Private Studio — Compare, Fill, Export & Reorder  
 **Short Description (132 chars max):**  
 Open PDFs from tabs, links, files, or Google Drive. Compare diffs, fill forms, export pages, reorder, and combine — 100% locally.
 
 **Category:** Productivity
 
 **Detailed Description:**
-PDF Studio is a fast, private, 100% local PDF workspace built on Manifest V3. Open any PDF from your computer, an open browser tab, a `.pdf` link, or Google Drive—without uploading your files to external servers.
+PDF Private Studio is a fast, private, 100% local PDF workspace built on Manifest V3. Open any PDF from your computer, an open browser tab, a `.pdf` link, or Google Drive—without uploading your files to external servers.
 
 **Key Features:**
 - **Open Anywhere:** Drag & drop local files, open the active `.pdf` tab, right-click any `.pdf` link, scan a webpage for `.pdf` links, or browse Google Drive.
@@ -26,7 +26,7 @@ PDF Studio is a fast, private, 100% local PDF workspace built on Manifest V3. Op
 ## Permission Justifications (for Chrome Web Store Review)
 - **Single Purpose:** Handling common PDF workflows (opening, comparing, filling, exporting, reordering, and combining PDFs).
 - **`activeTab` + `scripting`:** Used only upon explicit user click in the popup to check if the active tab is a PDF or scan the current page for `.pdf` links.
-- **`contextMenus`:** Adds "Open PDF link in PDF Studio" on `.pdf` links.
+- **`contextMenus`:** Adds "Start new / Add to current PDF Private Studio tab" on `.pdf` links and pages.
 - **`storage`:** Stores local user preferences.
 - **Optional `identity`:** Only requested when the user connects Google Drive (`drive.file`).
 - **Narrow `host_permissions` (`docs.google.com`, `drive.google.com`, `*.googleusercontent.com`, `www.googleapis.com`):** Enables one-click opening and PDF export of Google Docs and Google Drive links without repeated prompts.

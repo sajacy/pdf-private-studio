@@ -2,7 +2,7 @@ import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { studioState, triggerDownload } from '../state';
 import { loadFromFile, type LoadedPdf } from '../pdf/loader';
 import { loadPdfProxy, renderPageToCanvas } from '../pdf/engine';
-import { buildPdfFromPageSpecs, type PageSpec } from '../pdf/organizer';
+import { buildPdfFromPageSpecs, reorderSpecs, type PageSpec } from '../pdf/organizer';
 
 const DOC_COLORS = ['#0d9488', '#f59e0b', '#52796f', '#2dd4bf', '#0284c7', '#d97706'];
 
@@ -122,13 +122,28 @@ export async function renderCombineView(
       card.addEventListener('dragend', () => {
         dragFromIndex = null;
         card.classList.remove('dragging');
+        grid.querySelectorAll('.drop-before, .drop-after').forEach((el) => {
+          el.classList.remove('drop-before', 'drop-after');
+        });
       });
-      card.addEventListener('dragover', (e) => e.preventDefault());
-      card.addEventListener('drop', (e) => {
+      card.addEventListener('dragover', (e) => {
         e.preventDefault();
         if (dragFromIndex === null || dragFromIndex === idx) return;
-        const [moved] = specs.splice(dragFromIndex, 1);
-        specs.splice(idx, 0, moved);
+        const rect = card.getBoundingClientRect();
+        const insertBefore = e.clientX < rect.left + rect.width / 2;
+        card.classList.toggle('drop-before', insertBefore);
+        card.classList.toggle('drop-after', !insertBefore);
+      });
+      card.addEventListener('dragleave', () => {
+        card.classList.remove('drop-before', 'drop-after');
+      });
+      card.addEventListener('drop', (e) => {
+        e.preventDefault();
+        card.classList.remove('drop-before', 'drop-after');
+        if (dragFromIndex === null || dragFromIndex === idx) return;
+        const rect = card.getBoundingClientRect();
+        const insertBefore = e.clientX < rect.left + rect.width / 2;
+        specs = reorderSpecs(specs, dragFromIndex, idx, insertBefore);
         renderAll();
       });
 

@@ -578,11 +578,34 @@ body {
 }
 
 .thumb-card.draggable {
+  position: relative;
   cursor: grab;
 }
 
 .thumb-card.dragging {
   opacity: 0.45;
+}
+
+.thumb-card.drop-before::before,
+.thumb-card.drop-after::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 8px var(--accent);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.thumb-card.drop-before::before {
+  left: -9px;
+}
+
+.thumb-card.drop-after::after {
+  right: -9px;
 }
 
 .thumb-card canvas {

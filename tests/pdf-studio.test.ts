@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
 import { diffLines, generateHtmlDiffReport, generateMarkdownDiffReport } from '../src/studio/pdf/diff';
 import { exportPagesAsPdf, parsePageRange } from '../src/studio/pdf/exporter';
-import { buildPdfFromPageSpecs } from '../src/studio/pdf/organizer';
+import { buildPdfFromPageSpecs, reorderSpecs } from '../src/studio/pdf/organizer';
 import { applyFormAndAnnotations, inspectFormFields } from '../src/studio/pdf/form';
 import { assertPdfBytes, extractDriveFileId, extractDriveFileInfo, filenameFromUrl } from '../src/studio/pdf/loader';
 import { applyTheme, formatThemeButton, nextTheme } from '../src/shared/theme';
@@ -93,6 +93,13 @@ describe('organizer (reorder & combine)', () => {
     expect(loaded.getPageCount()).toBe(3);
     expect(loaded.getPages()[0].getRotation().angle).toBe(90);
     expect(loaded.getPages()[2].getRotation().angle).toBe(180);
+  });
+
+  it('computes exact drop-before and drop-after insertion order', () => {
+    expect(reorderSpecs(['A', 'B', 'C', 'D'], 0, 2, true)).toEqual(['B', 'A', 'C', 'D']);
+    expect(reorderSpecs(['A', 'B', 'C', 'D'], 0, 2, false)).toEqual(['B', 'C', 'A', 'D']);
+    expect(reorderSpecs(['A', 'B', 'C', 'D'], 3, 1, true)).toEqual(['A', 'D', 'B', 'C']);
+    expect(reorderSpecs(['A', 'B', 'C', 'D'], 3, 1, false)).toEqual(['A', 'B', 'D', 'C']);
   });
 });
 
