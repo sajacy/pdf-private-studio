@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Private Studio — Local-First Chrome PDF Extension</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./logo.svg" alt="PDF Private Studio logo" />
+        <span>PDF Private Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html">Guide</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <button id="themeToggleBtn" class="theme-btn" type="button" aria-label="Toggle color theme">System</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img src="./logo.svg" alt="PDF Private Studio" />
+      <div>
+        <h1>PDF Private Studio</h1>
+        <p>
+          Compare, fill forms, export pages, reorder, and combine PDFs directly in your browser.
+          100% local processing — your files never leave your device.
+        </p>
+        <div class="badges">
+          <span class="badge">Manifest V3</span>
+          <span class="badge">100% Local &amp; Offline-Capable</span>
+          <span class="badge badge-gold">Zero Telemetry</span>
+          <span class="badge">MIT Licensed</span>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-heading">Opening PDFs</h2>
+    <div class="grid-2">
+      <article class="card">
+        <h3 class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><polyline points="14 2 14 8 20 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 18v-6M9 15l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Uploaded Files &amp; Drag-and-Drop</span>
+        </h3>
+        <p>Click <strong>Upload PDF</strong> in the popup or Studio top bar, or drag and drop any <code>.pdf</code> file directly onto the Studio workspace.</p>
+      </article>
+      <article class="card">
+        <h3 class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span>Existing Tab or Web Page Links</span>
+        </h3>
+        <p>When viewing a <code>.pdf</code> or Google Doc tab, click <strong>Open in Studio</strong> (or <strong>Open Doc as PDF</strong>) in the popup, or click <strong>Scan Current Page</strong> to list all compatible links on a page.</p>
+      </article>
+      <article class="card">
+        <h3 class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l7 17 2.5-6.5L20 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span>Right-Click Context Menu</span>
+        </h3>
+        <p>Right-click any <code>.pdf</code> link or open PDF page and choose <strong>Start new PDF Private Studio tab</strong> or <strong>Add to current PDF Private Studio tab</strong>.</p>
+      </article>
+      <article class="card">
+        <h3 class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span>Google Drive &amp; Google Docs</span>
+        </h3>
+        <p>Paste a Google Docs or Drive share link, or connect via <strong>Google Drive</strong> to export Docs and open PDFs directly in Studio.</p>
+      </article>
+    </div>
+
+    <h2 class="section-heading">Feature User Guide</h2>
+    <div class="grid-2">
+      <article class="card">
+        <h3 class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="7" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/></svg>
+          <span>1. Compare PDFs</span>
+        </h3>
+        <ul>
+          <li>Load Document A for instant preview</li>
+          <li>Load Document B via:
+            <ul>
+              <li><strong>Upload Doc B</strong></li>
+              <li><strong>Doc B from URL</strong></li>
+              <li><strong>Doc B from Drive</strong></li>
+              <li>Context menu: <em>Add to current PDF Private Studio tab</em></li>
+            </ul>
+          </li>
+          <li>Auto-runs comparison on load:
+            <ul>
+              <li>Side-by-side page views</li>
+              <li>Pixel-diff highlight overlay</li>
+              <li>Line-by-line text additions &amp; removals</li>
+            </ul>
+          </li>
+          <li>Export report:
+            <ul>
+              <li><strong>HTML</strong></li>
+              <li><strong>Markdown</strong></li>
+              <li><strong>JSON</strong></li>
+            </ul>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3 class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span>2. Fill Form</span>
+        </h3>
+        <ul>
+          <li>Auto-detects AcroForm fields in left sidebar:
+            <ul>
+              <li>Text inputs</li>
+              <li>Checkboxes</li>
+              <li>Radio buttons</li>
+              <li>Dropdowns</li>
+            </ul>
+          </li>
+          <li>Flat PDF support:
+            <ul>
+              <li>Click <strong>T Add Text</strong> → click page → type inline</li>
+              <li>Click <strong>Checkmark</strong> → click page to stamp</li>
+            </ul>
+          </li>
+          <li>Optional: check <strong>Flatten form fields</strong> to bake values</li>
+          <li>Click <strong>Download Filled PDF</strong></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3 class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="m21 15-5-5L5 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span>3. Export Page</span>
+        </h3>
+        <ul>
+          <li>Select pages:
+            <ul>
+              <li>Thumbnail checkboxes</li>
+              <li>Range input (e.g. <code>1-3, 5</code>)</li>
+            </ul>
+          </li>
+          <li>Pick format:
+            <ul>
+              <li><strong>PNG</strong> (1x / 2x / 3x scale)</li>
+              <li><strong>JPEG</strong> (1x / 2x / 3x scale)</li>
+              <li><strong>Extracted PDF</strong></li>
+              <li><strong>Plain Text (.txt)</strong></li>
+            </ul>
+          </li>
+          <li>Click <strong>Export Selected</strong></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3 class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span>4. Reorder Pages</span>
+        </h3>
+        <ul>
+          <li>Drag &amp; drop thumbnails (gold bar shows insert position)</li>
+          <li>Per-page controls:
+            <ul>
+              <li>Move left / right</li>
+              <li>Rotate 90°</li>
+              <li>Duplicate</li>
+              <li>Delete</li>
+            </ul>
+          </li>
+          <li>Click <strong>Reverse Order</strong> to flip all pages</li>
+          <li>Click <strong>Export Reordered PDF</strong></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3 class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span>5. Combine &amp; Reorder</span>
+        </h3>
+        <ul>
+          <li>Add 2+ PDFs via:
+            <ul>
+              <li><strong>+ Add PDF File(s)</strong></li>
+              <li><strong>+ Add from URL</strong></li>
+              <li><strong>+ Add from Drive</strong></li>
+              <li>Context menu</li>
+            </ul>
+          </li>
+          <li>Color-coded badges identify each source file</li>
+          <li>Drag pages across files to reorder</li>
+          <li>Rotate or delete unwanted pages</li>
+          <li>Click <strong>Merge &amp; Export PDF</strong></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3 class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span>Theme &amp; Permissions</span>
+        </h3>
+        <ul>
+          <li>Theme toggle (popup, Studio, and docs):
+            <ul>
+              <li><strong>System</strong> (default)</li>
+              <li><strong>Light</strong></li>
+              <li><strong>Dark</strong></li>
+            </ul>
+          </li>
+          <li>Manage website access anytime in <strong>Privacy</strong>:
+            <ul>
+              <li>Per-site prompts (default)</li>
+              <li><strong>Allow All Websites</strong> (opt-in)</li>
+            </ul>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    PDF Private Studio &bull; Released under the MIT License &bull;
+    <a href="./privacy.html">Privacy Policy</a> &bull;
+    <a href="./terms.html">Terms of Service</a>
+  </footer>
+</body>
+</html>

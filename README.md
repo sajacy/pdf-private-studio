@@ -9,10 +9,10 @@ A 100% local-first Chrome extension for opening and working with PDFs from **Goo
 4. **Reorder Pages**: Visual drag-and-drop page organizer with rotate, duplicate, delete, and reverse actions.
 5. **Combine & Reorder**: Load multiple PDFs with color-coded badges, drag pages across documents, and merge into a single PDF.
 
-## Development & Build
+## Development & Reproducible Build
 
 ```bash
-npm install
+npm ci
 npm run build
 npm test
 ```
@@ -29,3 +29,11 @@ To enable browsing your private Google Drive PDFs via the **Google Drive** picke
 1. Create an OAuth 2.0 Client ID (type: **Chrome Extension**) in Google Cloud Console with the **Google Drive API** enabled (`https://www.googleapis.com/auth/drive.readonly`).
 2. Add `"oauth2": { "client_id": "YOUR_CLIENT_ID.apps.googleusercontent.com", "scopes": ["https://www.googleapis.com/auth/drive.readonly"] }` to `public/manifest.json`.
 3. Rebuild with `npm run build`.
+
+## Documentation & GitHub Pages Site
+The `docs/` directory contains a self-contained static site (Introductory Feature Guide, Privacy Policy, and Terms of Service) ready for **GitHub Pages**:
+- In your GitHub repository: **Settings → Pages → Deploy from a branch → `main` / `/docs`**.
+- Use `https://sajacy.github.io/pdf-private-studio/` as your Chrome Web Store Homepage URL and `https://sajacy.github.io/pdf-private-studio/privacy.html` as your Privacy Policy URL.
+
+## License
+Licensed under the [MIT License](./LICENSE).

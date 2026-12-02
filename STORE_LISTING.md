@@ -33,9 +33,26 @@ PDF Private Studio is a fast, private, 100% local PDF workspace built on Manifes
 - **Optional host permissions (`https://*/*`, `http://*/*`):** Only requested on demand per-site if a third-party `.pdf` URL is blocked by CORS, or if the user explicitly opts in to "Allow All Websites" to skip future per-site prompts.
 - **No Remote Code:** All scripts and `pdf.worker.min.mjs` are bundled inside `dist/`.
 
+## Chrome Web Store "Privacy Practices" Tab (Exact Alignment)
+- **Single Purpose:** Open, compare, fill, export, reorder, and combine PDFs locally in the browser.
+- **Data Usage:** Certify that PDF Private Studio **does not collect or use user data** (no analytics, no telemetry, no remote uploads).
+- **Privacy Policy URL:** `https://sajacy.github.io/pdf-private-studio/privacy.html`
+- **Homepage / Support URL:** `https://sajacy.github.io/pdf-private-studio/` and `https://github.com/sajacy/pdf-private-studio/issues`
+
+## Visual Assets Checklist (for Featured Badge)
+- **Store Icon:** `128×128` PNG ([icon-128.png](./public/icons/icon-128.png))
+- **Screenshots (at least 3–5 at `1280×800` PNG/JPEG):**
+  1. **Compare View** (side-by-side + pixel diff + text diff, Light mode)
+  2. **Fill Form View** (AcroForm sidebar + inline text stamp, Dark mode)
+  3. **Reorder / Combine View** (color-coded multi-PDF grid with drag-insertion marker)
+  4. **Export Page View** (page range + PNG/JPEG/PDF/TXT selector)
+  5. **Extension Popup** (active tab detection + Scan Current Page)
+- **Promotional Tiles:** `440×280` small promo tile (and optional `1400×560` marquee).
+
 ## Featured & Established Publisher Badge Checklist
 1. **Manifest V3 & Modern APIs:** Uses MV3 service worker, `scripting.executeScript`, `optional_permissions`, and `offline_enabled: true`.
-2. **Privacy & Transparency:** `PRIVACY.md` + in-app "Privacy & Permissions" modal; zero telemetry.
-3. **Visual Polish:** Light/dark mode support, crisp 16/32/48/128px icons, responsive layout.
+2. **Privacy & Transparency:** `PRIVACY.md` + hosted `docs/privacy.html` + in-app "Privacy & Permissions" modal; zero telemetry; Google API Limited Use statement included.
+3. **Visual Polish:** System/Light/Dark mode support, crisp `logo.svg`-based icons, responsive layout.
 4. **Established Publisher Badge:** Verify developer identity in the Chrome Web Store Developer Dashboard and maintain a clean policy track record.
 5. **Featured Badge Nomination:** Once published and policy-clean with English listing & screenshots, self-nominate via Chrome Web Store One-Stop Support.
+6. **Reproducible Build:** Reviewers/users can verify `dist/` via `npm ci && npm run build`.

@@ -134,7 +134,7 @@ export async function renderExportView(
         const scale = Number(scaleSelect.value) || 2;
         const offscreen = document.createElement('canvas');
         for (const p of pages) {
-          await renderPageToCanvas(proxy, p, offscreen, scale);
+          await renderPageToCanvas(proxy, p, offscreen, scale, 0, false);
           const blob = await canvasToBlob(offscreen, format);
           triggerDownload(blob, `${baseName}-page-${p}.${format}`);
         }

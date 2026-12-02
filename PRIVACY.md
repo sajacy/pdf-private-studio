@@ -17,5 +17,11 @@ PDF Private Studio is designed with a **100% local-first architecture**.
 - Narrow host permissions (`docs.google.com`, `drive.google.com`, `*.googleusercontent.com`, `www.googleapis.com`): Allows immediate PDF export/loading for Google Docs & Drive links without repeated prompts.
 - Optional host permissions (`https://*/*`, `http://*/*`): Requested on demand per-site when you open a third-party `.pdf` URL whose server requires cross-origin permission, or optionally granted once in Privacy & Permissions ("Allow All Websites").
 
+## Google API Services User Data Policy (Limited Use)
+If you connect Google Drive (`drive.file`), PDF Private Studio's use and transfer of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
+
+## Data Retention & Deletion
+Opened PDFs exist only in active tab memory and are discarded when the tab closes. Local preferences in `chrome.storage.local` are removed upon uninstall.
+
 ## Contact
-For privacy questions or support, please open an issue on the project repository.
+For privacy questions or support, please open an issue at [github.com/sajacy/pdf-private-studio/issues](https://github.com/sajacy/pdf-private-studio/issues).

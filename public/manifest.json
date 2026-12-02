@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "PDF Private Studio — Compare, Fill, Export & Reorder",
+  "name": "PDF Private Studio",
   "short_name": "PDF Private Studio",
   "version": "1.0.0",
   "description": "Open PDFs from tabs, links, files, or Google Drive. Compare diffs, fill forms, export pages, reorder, and combine — 100% locally.",

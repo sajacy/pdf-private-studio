@@ -193,9 +193,9 @@ export async function renderFormView(
 
   const renderCurrentPage = async () => {
     pageIndicator.textContent = `Page ${currentPage} / ${totalPages}`;
-    await renderPageToCanvas(proxy, currentPage, canvas, 1.35);
-    overlay.style.width = `${canvas.width}px`;
-    overlay.style.height = `${canvas.height}px`;
+    const { width, height } = await renderPageToCanvas(proxy, currentPage, canvas, 1.35);
+    overlay.style.width = `${width}px`;
+    overlay.style.height = `${height}px`;
     renderOverlay();
   };
 
