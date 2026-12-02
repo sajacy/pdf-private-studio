@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "PDF Private Studio",
+  "short_name": "PDF Studio",
+  "version": "1.0.0",
+  "description": "Open PDFs from tabs, links, files, or Google Drive. Compare diffs, fill forms, export pages, reorder, and combine — 100% locally.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Open PDF Studio",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "scripting",
+    "storage"
+  ],
+  "optional_permissions": [
+    "identity"
+  ],
+  "host_permissions": [
+    "https://docs.google.com/*",
+    "https://drive.google.com/*",
+    "https://*.googleusercontent.com/*",
+    "https://www.googleapis.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "offline_enabled": true,
+  "minimum_chrome_version": "114",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAl7sN7+p3aHP3GGEegj+7jMfzRYN3dPNO9ZR1tj8GxoMftDsFlT1W8OAZnZZGh7C7RVy5QSsZE4sxBo3oMt2/h6nw24zT2z5QloGDt/zj0u4RVtenPFJb6RChdUsJSbjyQ0tXnv2ocrmtUxey1Fk1y8PNxOr4Pvvykl9d8/d9lW88+hNz95779YE44xaLVq6gDIQfTOk/x4jqUcUYzZ+2XEpy9Odf3rnGm0nNCVhcvjC4bOLm5KsvbyLSqjhhRkhOsmCQczDxRB60greXCFvcgq7v2PsBzWhsJUeZnWBAZ9h6VWDvtyTOYnahU6OQFrj7IcfGxW6h+0qbads1BRVj2wIDAQAB",
+  "oauth2": {
+    "client_id": "229446689342-9r9t17lm5s7mfuj5jc6gf5cek3durp96.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/drive.file"
+    ]
+  }
+}

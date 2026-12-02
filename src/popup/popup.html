@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Studio</title>
+  <link rel="stylesheet" href="./popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="brand">
+        <img src="../../public/icons/logo.svg" alt="PDF Studio" class="logo" />
+        <div>
+          <h1>PDF Studio</h1>
+          <p class="subtitle">100% local &amp; private PDF tools</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button id="themeToggleBtn" class="btn btn-secondary" style="padding:4px 8px;font-size:11px;" title="Toggle theme">🖥️ System</button>
+        <button id="openStudioBtn" class="btn-icon" title="Open full Studio">↗</button>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="section-title">Open PDF From</div>
+      <div class="grid-2">
+        <button id="uploadBtn" class="action-tile">
+          <span class="tile-icon">📄</span>
+          <span>Upload File</span>
+        </button>
+        <button id="driveBtn" class="action-tile">
+          <span class="tile-icon">☁️</span>
+          <span>Google Drive</span>
+        </button>
+      </div>
+
+      <form id="urlForm" class="url-form">
+        <input
+          id="urlInput"
+          type="url"
+          placeholder="Paste .pdf URL or Google Docs/Drive link..."
+          aria-label="PDF URL"
+        />
+        <button type="submit" class="btn btn-secondary">Open</button>
+      </form>
+
+      <div class="action-row">
+        <button id="openActiveTabBtn" class="btn btn-primary hidden">
+          Open in Studio
+        </button>
+        <button id="scanLinksBtn" class="btn btn-ghost">
+          🔍 Scan Current Page
+        </button>
+      </div>
+      <div id="activeTabHint" class="subtitle hidden"></div>
+      <div id="scannedLinks" class="links-list hidden"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Studio Tools</div>
+      <div class="tools-list">
+        <button class="tool-chip" data-mode="compare">⚖️ Compare</button>
+        <button class="tool-chip" data-mode="form">✍️ Fill Form</button>
+        <button class="tool-chip" data-mode="export">🖼️ Export Page</button>
+        <button class="tool-chip" data-mode="reorder">📑 Reorder</button>
+        <button class="tool-chip" data-mode="combine">📚 Combine</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Processed locally in your browser</span>
+      <a id="privacyLink" href="#">Privacy</a>
+    </footer>
+  </div>
+  <script type="module" src="./popup.ts"></script>
+</body>
+</html>

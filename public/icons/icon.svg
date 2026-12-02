@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Background Rounded Square -->
+  <rect width="128" height="128" rx="28" fill="#2DD4BF" />
+  
+  <!-- Centered Document Body (x=32 to x=96, 32px margins on left & right) -->
+  <path d="M40 24h36l20 20v52a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8z" fill="#FFFFFF" />
+  <!-- Folded Corner -->
+  <path d="M76 24v16a4 4 0 0 0 4 4h16z" fill="#A7F3D0" />
+  
+  <!-- Document Text Lines -->
+  <rect x="44" y="54" width="32" height="6" rx="3" fill="#CBD5E1" />
+  <rect x="44" y="68" width="24" height="6" rx="3" fill="#CBD5E1" />
+  <rect x="44" y="82" width="28" height="6" rx="3" fill="#CBD5E1" />
+
+  <!-- Magic Wand (Middle Gray-Seafoam Shaft, Pointing Up-Left Toward Centered Doc) -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- White Halo Outline for Separation -->
+    <line x1="110" y1="106" x2="78" y2="74" stroke="#FFFFFF" stroke-width="14" />
+    <!-- Middle Gray-Seafoam Wand Shaft -->
+    <line x1="110" y1="106" x2="78" y2="74" stroke="#52796F" stroke-width="8.5" />
+    <!-- High-Contrast Golden Tip Pointing at Document -->
+    <line x1="85" y1="81" x2="78" y2="74" stroke="#F59E0B" stroke-width="8.5" />
+    <!-- Bright Gold Collar Band -->
+    <line x1="86.5" y1="82.5" x2="85.5" y2="81.5" stroke="#FEF08A" stroke-width="9" />
+
+    <!-- High-Contrast Sparkles Around the Tip -->
+    <!-- 4-Point Star Above Tip -->
+    <path d="M76 53 L78 59 L84 61 L78 63 L76 69 L74 63 L68 61 L74 59 Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2" />
+    <!-- 4-Point Star Left of Tip -->
+    <path d="M60 72 L61.5 76.5 L66 78 L61.5 79.5 L60 84 L58.5 79.5 L54 78 L58.5 76.5 Z" fill="#FBBF24" stroke="#52796F" stroke-width="1.5" />
+    <!-- Crisp Accent Dots -->
+    <circle cx="90" cy="64" r="3" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.5" />
+    <circle cx="67" cy="90" r="2.5" fill="#52796F" stroke="#FFFFFF" stroke-width="1.5" />
+  </g>
+</svg>
+

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Studio</title>
+  <link rel="stylesheet" href="./studio.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <img src="../../public/icons/logo.svg" alt="PDF Studio" class="logo" />
+        <div>
+          <div class="brand-name">PDF Studio</div>
+          <div id="activeDocName" class="doc-subtitle">No PDF loaded</div>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" aria-label="PDF Tools">
+        <button class="mode-tab active" data-mode="compare">Compare</button>
+        <button class="mode-tab" data-mode="form">Fill Form</button>
+        <button class="mode-tab" data-mode="export">Export Page</button>
+        <button class="mode-tab" data-mode="reorder">Reorder Pages</button>
+        <button class="mode-tab" data-mode="combine">Combine &amp; Reorder</button>
+      </nav>
+
+      <div class="topbar-right">
+        <label class="btn btn-secondary">
+          Upload PDF
+          <input type="file" id="primaryFileInput" accept=".pdf,application/pdf" hidden />
+        </label>
+        <button id="openUrlBtn" class="btn btn-secondary">Open URL</button>
+        <button id="openDriveBtn" class="btn btn-secondary">Google Drive</button>
+        <button id="themeToggleBtn" class="btn btn-secondary" title="Toggle theme">🖥️ System</button>
+        <button id="privacyBtn" class="btn btn-ghost" title="Privacy &amp; Permissions">Privacy</button>
+      </div>
+    </header>
+
+    <div id="permissionBanner" class="permission-banner hidden" role="region" aria-label="Host permission request">
+      <span id="permissionBannerText"></span>
+      <div class="toolbar-group">
+        <button id="grantPermissionBtn" class="btn btn-primary">Allow This Site</button>
+        <button id="grantAllSitesBtn" class="btn btn-secondary">Allow All Websites</button>
+        <button id="dismissPermissionBtn" class="btn btn-ghost">Dismiss</button>
+      </div>
+    </div>
+
+    <main id="workspace" class="workspace"></main>
+  </div>
+
+  <!-- Google Drive Picker Modal -->
+  <div id="driveModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="driveModalTitle">Open from Google Drive</h2>
+        <button id="closeDriveModal" class="btn-icon" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="drive-search-row">
+          <input id="driveSearchInput" type="search" placeholder="Filter PDFs or Google Docs in your Drive..." />
+          <button id="driveRefreshBtn" class="btn btn-primary">Connect / Refresh</button>
+        </div>
+        <div id="driveStatus" class="muted"></div>
+        <div id="driveFilesList" class="drive-files-list"></div>
+        <hr class="divider" />
+        <div class="drive-link-fallback">
+          <div class="muted">Or paste a Google Drive / Google Docs link directly:</div>
+          <div class="drive-search-row">
+            <input id="driveShareInput" type="url" placeholder="https://docs.google.com/document/d/... or drive.google.com/..." />
+            <button id="driveShareOpenBtn" class="btn btn-secondary">Open Link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Open URL Modal -->
+  <div id="urlModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="urlModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="urlModalTitle">Open PDF from URL</h2>
+        <button id="closeUrlModal" class="btn-icon" aria-label="Close">×</button>
+      </div>
+      <form id="urlModalForm" class="modal-body">
+        <label class="muted" for="urlModalInput">Paste a direct .pdf link or Google Drive share URL:</label>
+        <input
+          id="urlModalInput"
+          class="url-modal-input"
+          type="url"
+          placeholder="https://example.com/document.pdf"
+          required
+        />
+        <div id="urlModalError" class="muted error-text hidden"></div>
+        <div class="modal-actions">
+          <button type="button" id="cancelUrlModal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="submitUrlModal" class="btn btn-primary">Open PDF</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Privacy & Permissions Modal -->
+  <div id="privacyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="privacyModalTitle">Privacy &amp; Permissions</h2>
+        <button id="closePrivacyModal" class="btn-icon" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body prose">
+        <p><strong>100% Local Processing:</strong> All PDF rendering, comparison, form filling, page exporting, reordering, and merging happen strictly inside your browser. Your documents are never uploaded to any external server.</p>
+        <p><strong>Zero Tracking:</strong> PDF Studio contains no analytics, no telemetry, no ads, and no remote code execution.</p>
+        <p><strong>Minimal Permissions:</strong></p>
+        <ul>
+          <li><code>activeTab</code> &amp; <code>scripting</code>: Only used when you click the extension to detect a PDF tab or scan for <code>.pdf</code> links.</li>
+          <li><code>contextMenus</code>: Adds the right-click "Open PDF link in PDF Studio" option.</li>
+          <li><code>identity</code> (optional): Requested only if you connect Google Drive.</li>
+          <li><code>storage</code>: Stores local UI preferences only.</li>
+        </ul>
+        <hr class="divider" />
+        <div class="drive-link-fallback">
+          <div class="muted" id="allSitesStatus">Checking website access...</div>
+          <button id="toggleAllSitesBtn" class="btn btn-secondary">Allow All Websites (Skip Future Prompts)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script type="module" src="./studio.ts"></script>
+</body>
+</html>
