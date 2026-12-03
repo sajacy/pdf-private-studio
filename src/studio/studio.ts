@@ -170,10 +170,14 @@ async function launchGooglePicker(): Promise<void> {
     }
     const appId = getDriveAppId();
     const pickerUrl = `${PICKER_BRIDGE_URL}#token=${encodeURIComponent(cachedDriveToken)}&origin=${encodeURIComponent(window.location.origin)}&appId=${encodeURIComponent(appId)}`;
+    const width = 920;
+    const height = 640;
+    const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2));
+    const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));
     const popup = window.open(
       pickerUrl,
       'pdf-private-studio-picker',
-      'width=920,height=640,menubar=no,toolbar=no,location=no,status=no'
+      `width=${width},height=${height},left=${left},top=${top},menubar=no,toolbar=no,location=no,status=no`
     );
     if (!popup) {
       throw new Error('Popup was blocked. Please allow popups for this extension.');

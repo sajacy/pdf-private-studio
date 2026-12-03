@@ -8,9 +8,33 @@
   <link rel="stylesheet" href="./styles.css" />
   <script src="./theme.js"></script>
   <script src="https://apis.google.com/js/api.js" async defer></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+    .picker-dialog {
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    .picker-dialog-content {
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .picker-dialog-bg {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
-  <main class="container" style="max-width:560px;padding-top:48px;">
+  <main id="pickerShell" class="container" style="max-width:460px;padding:32px 16px;">
     <section class="doc-card" style="text-align:center;">
       <img src="./logo.svg" alt="PDF Private Studio" style="width:56px;height:56px;margin-bottom:12px;" />
       <h1 style="font-size:22px;margin-bottom:8px;">Google Drive Picker</h1>
@@ -70,6 +94,7 @@
               .addView(docsView)
               .setOAuthToken(token)
               .setOrigin(window.location.origin)
+              .setSize(window.innerWidth, window.innerHeight)
               .setTitle('Select PDF or Google Doc')
               .setCallback(function (data) {
                 if (data.action === google.picker.Action.PICKED && data.docs && data.docs.length > 0) {
@@ -94,6 +119,8 @@
             }
 
             var picker = builder.build();
+            var shell = document.getElementById('pickerShell');
+            if (shell) shell.style.display = 'none';
             picker.setVisible(true);
             retryBtn.style.display = 'inline-flex';
           }

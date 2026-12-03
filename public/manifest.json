@@ -49,7 +49,7 @@
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
   },
   "oauth2": {
-    "client_id": "229446689342-9r9t17lm5s7mfuj5jc6gf5cek3durp96.apps.googleusercontent.com",
+    "client_id": "229446689342-h5adv5kbhs4gcqebjqrv4g9fp4q0j7q9.apps.googleusercontent.com",
     "scopes": [
       "https://www.googleapis.com/auth/drive.file"
     ]

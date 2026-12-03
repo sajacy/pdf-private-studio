@@ -196,22 +196,60 @@ export async function requestDriveToken(): Promise<string> {
   }
 
   const manifest = chrome.runtime.getManifest() as chrome.runtime.ManifestV3 & {
-    oauth2?: { client_id?: string };
+    oauth2?: { client_id?: string; scopes?: string[] };
   };
-  if (!manifest.oauth2?.client_id) {
+  const clientId = manifest.oauth2?.client_id;
+  if (!clientId) {
     throw new Error(
       'Google Drive OAuth client_id is not configured in manifest.json yet. See README.md for setup, or paste a Drive share link in "Open URL".'
     );
   }
 
+  const redirectUri = chrome.identity.getRedirectURL();
+  const scopes = manifest.oauth2?.scopes?.length
+    ? manifest.oauth2.scopes.join(' ')
+    : 'https://www.googleapis.com/auth/drive.file';
+
+  const authUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+  authUrl.searchParams.set('client_id', clientId);
+  authUrl.searchParams.set('redirect_uri', redirectUri);
+  authUrl.searchParams.set('response_type', 'token');
+  authUrl.searchParams.set('scope', scopes);
+  authUrl.searchParams.set('include_granted_scopes', 'true');
+
   return new Promise<string>((resolve, reject) => {
-    chrome.identity.getAuthToken({ interactive: true }, (token) => {
-      if (chrome.runtime.lastError || !token) {
-        reject(new Error(chrome.runtime.lastError?.message || 'Failed to obtain Google OAuth token'));
-        return;
+    chrome.identity.launchWebAuthFlow(
+      { url: authUrl.toString(), interactive: true },
+      (redirectUrl) => {
+        if (chrome.runtime.lastError || !redirectUrl) {
+          reject(
+            new Error(chrome.runtime.lastError?.message || 'Failed to obtain Google OAuth token')
+          );
+          return;
+        }
+        try {
+          const parsed = new URL(redirectUrl);
+          const hashParams = new URLSearchParams(parsed.hash.replace(/^#/, ''));
+          const error = hashParams.get('error') || parsed.searchParams.get('error');
+          if (error) {
+            const desc =
+              hashParams.get('error_description') ||
+              parsed.searchParams.get('error_description') ||
+              error;
+            reject(new Error(`Google OAuth error: ${desc}`));
+            return;
+          }
+          const token = hashParams.get('access_token');
+          if (!token) {
+            reject(new Error('Google OAuth response did not include an access token.'));
+            return;
+          }
+          resolve(token);
+        } catch {
+          reject(new Error('Invalid OAuth redirect URL returned by browser.'));
+        }
       }
-      resolve(token as unknown as string);
-    });
+    );
   });
 }
 
